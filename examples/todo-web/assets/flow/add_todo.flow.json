@@ -1,0 +1,27 @@
+{
+	"ir_version": 1,
+	"id": "add_todo",
+	"name": "addTodo",
+	"inputs": [
+		{
+			"name": "task",
+			"type": "string"
+		}
+	],
+	"outputs": [
+		{
+			"name": "item",
+			"type": "string"
+		}
+	],
+	"body": [
+		{
+			"id": "accept",
+			"kind": "return",
+			"value": {
+				"kind": "var",
+				"name": "task"
+			}
+		}
+	]
+}

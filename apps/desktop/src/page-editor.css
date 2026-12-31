@@ -1,0 +1,229 @@
+.workspace.page-workspace {
+	grid-template-columns: minmax(0, 1fr);
+}
+.page-desk,
+.page-empty {
+	font-size: 12px;
+	line-height: 1.55;
+	color: var(--ink);
+	background: var(--paper);
+}
+.page-desk {
+	display: grid;
+	grid-template-columns: clamp(158px, 18vw, 220px) minmax(0, 1fr) clamp(206px, 24vw, 300px);
+	flex: 1;
+	min-height: 0;
+}
+.page-empty {
+	display: grid;
+	place-content: center;
+	flex: 1;
+	padding: 32px;
+}
+.page-empty h2 {
+	margin: 0;
+	font-size: 21px;
+}
+.page-empty p {
+	margin: 12px 0 20px;
+}
+.page-empty button + button {
+	margin-left: 8px;
+}
+.page-tools,
+.page-sheet {
+	overflow: auto;
+	padding: 16px;
+}
+.page-tools {
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+}
+.page-tools > * {
+	flex-shrink: 0;
+}
+.page-tools h3 {
+	font-size: 13px;
+	margin: 10px 0 3px;
+}
+.page-tools h3:first-child,
+.page-tools p {
+	margin: 0;
+}
+.page-tools p,
+.page-tools pre {
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+}
+.page-tools p[role='alert'] {
+	color: var(--red);
+}
+.page-tools label {
+	display: grid;
+	gap: 5px;
+}
+.page-tools label:has([type='checkbox']) {
+	display: flex;
+	align-items: center;
+}
+.page-tools summary {
+	cursor: pointer;
+	padding: 6px 0;
+}
+.page-tools textarea {
+	font:
+		12px/1.5 Consolas,
+		monospace;
+	resize: vertical;
+}
+:is(.page-tools, .page-bar, .page-empty)
+	:is(button, input:not([type='checkbox']), select, textarea) {
+	border: 1px solid var(--line);
+	border-radius: 5px;
+	padding: 7px;
+	background: var(--paper);
+	color: var(--ink);
+	min-width: 0;
+	max-width: 100%;
+}
+.page-tools :is(input:not([type='checkbox']), select, textarea) {
+	width: 100%;
+}
+.page-tools button {
+	overflow-wrap: anywhere;
+	text-align: left;
+}
+.page-tools button[aria-current],
+.page-tools button:hover:not(:disabled) {
+	color: #185952;
+	background: var(--teal-pale);
+}
+.component-list button small {
+	display: block;
+	color: #66777a;
+	font-size: 10px;
+}
+.component-list {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 4px;
+}
+.component-list button {
+	border-color: transparent;
+}
+:is(.page-tools, .page-bar, .page-empty) button {
+	cursor: pointer;
+}
+:is(.page-tools, .page-bar, .page-empty) button:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+:is(.page-bar, .page-empty) .solid {
+	background: #226f67;
+	color: white;
+	padding: 7px 14px;
+}
+.page-stage {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	min-height: 0;
+	border-inline: 1px solid var(--line);
+	background: var(--canvas);
+}
+.page-bar,
+.page-stage footer {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	background: var(--paper);
+	min-width: 0;
+	padding: 9px 12px;
+	flex-wrap: wrap;
+	overflow-wrap: anywhere;
+}
+.page-bar span {
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.viewport-picker {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 4px !important;
+	white-space: nowrap;
+}
+.viewport-picker select {
+	width: auto;
+}
+.page-stage footer {
+	max-height: 100px;
+	overflow: auto;
+}
+.page-sheet {
+	padding: clamp(12px, 2.2vw, 36px);
+}
+.page-sheet .fq-page {
+	min-height: 100%;
+	box-shadow: var(--panel-shadow);
+	padding: clamp(16px, 3vw, 40px);
+}
+.page-sheet [data-node] {
+	min-height: 16px;
+}
+.page-sheet [data-picked] {
+	outline: 2px solid #287f78;
+	outline-offset: 3px;
+}
+.page-sheet :is(.row, .col, .container, .form, .card):has(> small) {
+	padding: 12px;
+	border: 1px dashed #658b85;
+}
+.page-sheet small {
+	color: #546c70;
+}
+.platform-preview-unavailable,
+.ui-ir-placeholder {
+	padding: 20px;
+	border: 1px dashed var(--line);
+	background: var(--paper);
+	color: #546c70;
+}
+.platform-preview-unavailable strong {
+	display: block;
+	color: var(--ink);
+	margin-bottom: 8px;
+}
+.platform-preview-unavailable p {
+	margin: 6px 0 0;
+}
+.ui-ir-placeholder {
+	margin: 8px 0;
+	font-size: 11px;
+	text-align: left;
+}
+.ui-ir-placeholder[data-picked] {
+	outline: 2px solid #287f78;
+	outline-offset: 3px;
+}
+.workspace-tabs {
+	overflow-x: auto;
+	scrollbar-width: thin;
+}
+.workspace-tabs button {
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+@media (max-width: 1000px) {
+	.workspace-tabs {
+		gap: 9px;
+		padding-inline: 10px;
+	}
+	.page-tools {
+		padding: 10px;
+	}
+	.page-bar {
+		padding: 6px;
+	}
+}

@@ -1,0 +1,55 @@
+@import '@xyflow/react/dist/style.css';
+
+.canvas-shell { min-height: 0; display: flex; flex: 1; flex-direction: column; background: var(--canvas, #edf2f0); --teal: #287f78; --blue: #5674bc; --violet: #8165a4; --amber: #b5782e; }
+.canvas-topline { height: 44px; display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; padding: 0 18px; border-bottom: 1px solid #dae3e0; color: #52696e; background: #f0f5f2; font-size: 10px; }
+.canvas-topline strong { color: #29474d; font-size: 11px; }
+.canvas-flow-id { color: #7a9192; font: 10px ui-monospace, Consolas, monospace; }
+.canvas-flow-sep { padding: 0 8px; color: #a3b2af; }
+.canvas-meta { display: flex; align-items: center; gap: 11px; color: #809194; }
+.meta-divider { width: 1px; height: 12px; background: #d3ddda; }
+.flow-canvas { position: relative; min-height: 0; flex: 1; }
+.flow-canvas .react-flow { background-color: #edf2f0; }
+.flow-canvas .react-flow__controls { overflow: hidden; border: 1px solid #d8e2df; border-radius: 6px; box-shadow: 0 2px 8px #2340470b; }
+.flow-canvas .react-flow__controls-button { width: 27px; height: 27px; border-bottom-color: #e0e8e5; background: #fafcfb; }
+.flow-canvas .react-flow__controls-button:hover { background: #eaf2ef; }
+.flow-node { width: 322px; min-height: 92px; padding: 12px 13px; border: 1px solid #cfdbd7; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px #243b430b, 0 9px 18px #243b4307; cursor: pointer; transition: border-color .12s ease, box-shadow .12s ease; }
+.flow-node .sequence-handle { width: 7px; height: 7px; border: 1px solid #89a9a1; background: #edf5f1; opacity: 0; }
+.flow-node:hover { border-color: #83aaa3; box-shadow: 0 3px 9px #1f41440e, 0 11px 20px #1f414408; }
+.flow-node.is-selected { border-color: #31827c; box-shadow: 0 0 0 2px #31827c2b, 0 7px 18px #1f414414; }
+.flow-node.control { background: #fffdf9; border-color: #dfd3b8; }
+.flow-node.exception { background: #fffdfa; border-color: #e3d6bd; }
+.flow-node.integration { background: #fcfdff; border-color: #d2dbeb; }
+.node-heading { display: flex; align-items: center; gap: 8px; }
+.node-symbol { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 5px; color: var(--teal); background: #e9f3f0; }
+.control .node-symbol, .exception .node-symbol { color: var(--amber); background: #f7f0e2; }
+.integration .node-symbol { color: var(--blue); background: #edf0f9; }
+.ai .node-symbol { color: var(--violet); background: #f1ebf6; }
+.node-title { color: #284148; font-size: 11px; font-weight: 700; }
+.node-id { margin-left: auto; color: #96a4a2; font: 9px ui-monospace, Consolas, monospace; }
+.node-error { width: 15px; height: 15px; display: grid; place-items: center; border-radius: 50%; color: white; background: #bf5d58; font: 700 10px Arial, sans-serif; }
+.node-summary { margin: 8px 0 0 30px; color: #5c6f73; font-size: 10px; line-height: 1.4; }
+.node-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 11px 0 0 28px; }
+.node-slot { min-width: 0; position: relative; padding: 7px 8px 6px 10px; border: 1px solid #e3e7dc; border-radius: 5px; background: #faf8f1; }
+.node-slot:nth-child(even) { border-color: #dce6e1; background: #f2f7f4; }
+.slot-branch { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; border-radius: 2px; background: #c59a58; }
+.node-slot:nth-child(even) .slot-branch { background: #66a091; }
+.slot-title { color: #635a47; font-size: 9px; font-weight: 700; }
+.slot-count { float: right; color: #95876d; font: 9px ui-monospace, Consolas, monospace; }
+.slot-preview { display: grid; gap: 3px; margin-top: 5px; color: #728181; font-size: 8px; }
+.node-comment { display: flex; align-items: center; gap: 5px; margin: 9px 0 0 29px; color: #658076; font-size: 9px; }
+.canvas-footer { height: 28px; display: flex; align-items: center; gap: 15px; padding: 0 14px; color: #7e9191; background: #f1f5f3; border-top: 1px solid #dde5e2; font-size: 9px; }
+.canvas-footer kbd { padding: 2px 4px; border: 1px solid #d2ddda; border-radius: 3px; color: #536d70; background: #f9fbfa; font: 9px ui-monospace, Consolas, monospace; }
+.canvas-footer-state { margin-left: auto; }
+.empty-flow { position: absolute; top: 50%; left: 50%; width: min(360px, calc(100% - 40px)); display: flex; align-items: center; flex-direction: column; transform: translate(-50%, -57%); text-align: center; pointer-events: none; }
+.empty-branch { width: 80px; height: 58px; position: relative; margin-bottom: 13px; }
+.empty-branch::before, .empty-branch::after { position: absolute; top: 26px; width: 34px; height: 24px; border-top: 1px solid #9cbbb3; content: ''; }
+.empty-branch::before { left: 6px; border-left: 1px solid #9cbbb3; border-radius: 8px 0 0; }
+.empty-branch::after { right: 6px; border-right: 1px solid #9cbbb3; border-radius: 0 8px 0 0; }
+.empty-branch span { position: absolute; width: 20px; height: 16px; border: 1px solid #78a69c; border-radius: 4px; background: #f6fbf8; }
+.empty-branch span:first-child { top: 1px; left: 30px; }
+.empty-branch span:nth-child(2) { bottom: 0; left: 3px; }
+.empty-branch span:last-child { right: 3px; bottom: 0; }
+.empty-flow h2 { margin: 0; color: #38575c; font: 600 16px Manrope, 'Microsoft YaHei', sans-serif; }
+.empty-flow p { max-width: 290px; margin: 9px 0 15px; color: #728486; font-size: 11px; line-height: 1.7; }
+.empty-flow button { height: 32px; display: inline-flex; align-items: center; gap: 7px; padding: 0 12px; border: 1px solid #91b8ae; border-radius: 5px; color: #275e5b; background: #f5fbf8; font-size: 10px; pointer-events: auto; cursor: pointer; }
+.empty-flow button:hover { background: #e8f4ef; }

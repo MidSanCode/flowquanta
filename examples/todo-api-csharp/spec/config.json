@@ -1,0 +1,9 @@
+{
+	"targets": ["csharp"],
+	"default_target": "csharp",
+	"entry_flow": "flow_cli_todos",
+	"entry_mode": "cli",
+	"ai_model": null,
+	"comment_policy": "user-first",
+	"skills": { "enabled": [], "disabled": [] }
+}

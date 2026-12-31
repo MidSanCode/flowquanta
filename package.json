@@ -1,0 +1,30 @@
+{
+	"name": "flowquanta",
+	"private": true,
+	"type": "module",
+	"version": "0.1.0",
+	"packageManager": "pnpm@9.15.4",
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"build": "turbo run build --concurrency=1",
+		"lint": "turbo run lint --concurrency=1",
+		"typecheck": "turbo run typecheck --concurrency=1",
+		"dev": "pnpm --filter @flowquanta/desktop dev",
+		"web:dev": "pnpm --filter @flowquanta/web dev",
+		"web:build": "pnpm --filter @flowquanta/web build",
+		"flowquanta": "node apps/cli/dist/index.js",
+		"format": "prettier --write ."
+	},
+	"devDependencies": {
+		"@eslint/js": "^9.17.0",
+		"@types/node": "^22.10.2",
+		"eslint": "^9.17.0",
+		"prettier": "^3.4.2",
+		"turbo": "^2.3.3",
+		"typescript": "^5.7.2",
+		"vitest": "^3.0.5",
+		"typescript-eslint": "^8.18.0"
+	}
+}

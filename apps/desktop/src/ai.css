@@ -1,0 +1,235 @@
+.ai-page,
+.ai-inspect {
+	color: var(--ink);
+	font-size: 13px;
+	line-height: 1.55;
+	overflow-wrap: anywhere;
+	accent-color: var(--teal);
+}
+.ai-page {
+	min-height: 0;
+	height: 100%;
+	overflow: auto;
+	background: var(--paper);
+	padding: 22px clamp(16px, 3vw, 48px) 44px;
+}
+.ai-page h2 {
+	font-size: 20px;
+	margin: 0 0 6px;
+}
+.ai-page-heading {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 18px;
+}
+.ai-page-heading .ai-actions {
+	margin-top: 0;
+}
+.ai-channel-picker {
+	display: block;
+	max-width: 460px;
+	font-weight: 500;
+}
+.ai-channel-picker select {
+	display: block;
+	width: 100%;
+	margin-top: 4px;
+	padding: 7px;
+	border: 1px solid var(--line);
+	border-radius: 5px;
+	background: var(--paper);
+	color: var(--ink);
+	font: inherit;
+}
+.ai-status-panel {
+	margin: 14px 0;
+	padding: 15px 18px;
+	border-left: 3px solid var(--teal);
+	background: var(--canvas);
+}
+.ai-status-panel h3 {
+	margin-top: 0;
+}
+.ai-history details {
+	padding: 8px 0;
+	border-bottom: 1px solid var(--line);
+}
+.ai-nav-status {
+	min-width: 0;
+	max-width: 310px;
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	padding: 5px 9px;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	background: var(--paper);
+	color: var(--muted);
+	font: inherit;
+	font-size: 11px;
+	cursor: pointer;
+}
+.ai-nav-status span:last-child {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.ai-nav-dot {
+	flex: 0 0 7px;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--muted);
+}
+.ai-nav-status.running .ai-nav-dot {
+	background: #c27b25;
+	box-shadow: 0 0 0 3px color-mix(in srgb, #c27b25 18%, transparent);
+}
+.ai-nav-status.ready .ai-nav-dot,
+.ai-nav-status.succeeded .ai-nav-dot {
+	background: var(--teal);
+}
+.ai-nav-status.failed .ai-nav-dot {
+	background: #b43838;
+}
+.ai-page-heading :focus-visible,
+.ai-channel-picker :focus-visible {
+	outline: 2px solid var(--teal);
+	outline-offset: 2px;
+}
+.ai-page h3 {
+	font-size: 15px;
+	margin: 22px 0 6px;
+}
+.ai-page p,
+.ai-inspect p {
+	color: var(--muted);
+	margin: 6px 0 12px;
+	max-width: 65ch;
+}
+.ai-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 196px), 1fr));
+	gap: 12px;
+	margin: 16px 0;
+}
+.ai-grid label,
+.ai-inspect label {
+	display: block;
+	font-weight: 500;
+}
+.ai-inspect {
+	font-size: 12px;
+}
+.ai-inspect fieldset {
+	border: none;
+	min-width: 0;
+	padding: 0;
+	margin: 0;
+}
+.ai-inspect label {
+	margin: 9px 0;
+}
+.ai-grid input,
+.ai-inspect input:not([type='checkbox']),
+.ai-inspect textarea,
+.ai-actions select {
+	display: block;
+	background: var(--paper);
+	color: var(--ink);
+	border: 1px solid var(--line);
+	border-radius: 5px;
+	padding: 7px;
+	width: 100%;
+	margin-top: 4px;
+	font: inherit;
+	resize: vertical;
+}
+.ai-actions select {
+	width: auto;
+	margin: 0;
+}
+.ai-inspect textarea.ai-code,
+.ai-page pre,
+.ai-inspect pre {
+	font:
+		12px/1.55 Consolas,
+		monospace;
+	background: var(--canvas);
+	padding: 10px;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+.ai-actions,
+.ai-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin: 10px 0;
+}
+.ai-row {
+	border-bottom: 1px solid var(--line);
+	padding: 5px 0;
+	margin: 0;
+}
+.ai-actions button,
+.ai-row button,
+.ai-file {
+	font: inherit;
+	border-radius: 5px;
+	border: 1px solid var(--line);
+	padding: 6px 10px;
+	color: var(--ink);
+	background: var(--paper);
+	cursor: pointer;
+}
+.ai-row button:first-child {
+	flex: 1;
+	text-align: left;
+	border-color: transparent;
+}
+.ai-row button[aria-pressed='true'],
+.ai-row button:hover,
+.ai-actions button:hover,
+.ai-file:hover {
+	background: var(--teal-pale);
+	color: var(--teal);
+}
+.ai-actions button:first-child {
+	color: white;
+	background: #216e69;
+	border-color: #216e69;
+}
+.ai-actions button:first-child:hover {
+	background: #195c58;
+}
+.ai-actions button:disabled,
+.ai-row button:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+.ai-file {
+	position: relative;
+	overflow: hidden;
+}
+.ai-file input {
+	position: absolute;
+	inset: 0;
+	cursor: pointer;
+	opacity: 0;
+	width: 100%;
+}
+.ai-page :focus-visible,
+.ai-inspect :focus-visible,
+.ai-file:focus-within {
+	outline: 2px solid var(--teal);
+	outline-offset: 2px;
+}
+.ai-page summary,
+.ai-inspect summary {
+	cursor: pointer;
+	padding: 5px 0;
+	color: var(--teal);
+}

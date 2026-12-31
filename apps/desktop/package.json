@@ -1,0 +1,42 @@
+{
+	"name": "@flowquanta/desktop",
+	"private": true,
+	"version": "0.1.0",
+	"type": "module",
+	"scripts": {
+		"dev": "vite --host 127.0.0.1",
+		"build": "tsc -b && vite build",
+		"lint": "eslint src vite.config.ts",
+		"typecheck": "tsc -b --pretty false",
+		"tauri": "tauri"
+	},
+	"dependencies": {
+		"@flowquanta/ai": "workspace:*",
+		"@flowquanta/editor-ui": "workspace:*",
+		"@flowquanta/skills": "workspace:*",
+		"@flowquanta/compiler": "workspace:*",
+		"@flowquanta/editor": "workspace:*",
+		"@flowquanta/ir": "workspace:*",
+		"@flowquanta/profiles-react": "workspace:*",
+		"@flowquanta/profiles-flutter": "workspace:*",
+		"@flowquanta/lgdf": "workspace:*",
+		"@flowquanta/runtime": "workspace:*",
+		"@tauri-apps/api": "^2.2.0",
+		"@tauri-apps/plugin-dialog": "^2.2.0",
+		"@tauri-apps/plugin-fs": "^2.2.0",
+		"@xyflow/react": "^12.3.5",
+		"@monaco-editor/react": "^4.6.0",
+		"monaco-editor": "0.58.0",
+		"react": "^19.0.0",
+		"react-dom": "^19.0.0",
+		"zustand": "^5.0.2",
+		"zundo": "^2.2.0"
+	},
+	"devDependencies": {
+		"@tauri-apps/cli": "^2.2.0",
+		"@types/react": "^19.0.3",
+		"@types/react-dom": "^19.0.2",
+		"@vitejs/plugin-react": "^4.3.4",
+		"vite": "^6.0.5"
+	}
+}

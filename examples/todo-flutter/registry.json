@@ -1,0 +1,8 @@
+{
+	"registered_files": [
+		"assets/flow/add_todo.flow.json",
+		"assets/pages/todos.page.json",
+		"assets/ui/todos.ui.json"
+	],
+	"asset_count": 3
+}

@@ -1,0 +1,8 @@
+{
+	"registered_files": [
+		"assets/flow/list_todos.flow.json",
+		"assets/flow/http_todos.flow.json",
+		"assets/flow/cli_todos.flow.json"
+	],
+	"asset_count": 3
+}

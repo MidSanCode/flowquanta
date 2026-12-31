@@ -1,0 +1,22 @@
+{
+	"name": "@flowquanta/mobile-host",
+	"private": true,
+	"version": "0.1.0",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"build": "tsc -b",
+		"lint": "eslint src",
+		"typecheck": "tsc -b --pretty false"
+	},
+	"dependencies": {
+		"@flowquanta/ir": "workspace:*",
+		"@flowquanta/lgdf": "workspace:*",
+		"@flowquanta/runtime": "workspace:*"
+	},
+	"devDependencies": {
+		"vitest": "^3.0.5"
+	}
+}

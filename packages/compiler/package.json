@@ -1,0 +1,37 @@
+{
+	"name": "@flowquanta/compiler",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"build": "tsc -b",
+		"lint": "eslint src",
+		"typecheck": "tsc -b --pretty false"
+	},
+	"dependencies": {
+		"@flowquanta/ir": "workspace:*",
+		"@flowquanta/shared": "workspace:*",
+		"@flowquanta/profiles-typescript": "workspace:*",
+		"@flowquanta/profiles-python": "workspace:*",
+		"@flowquanta/profiles-go": "workspace:*",
+		"@flowquanta/profiles-java": "workspace:*",
+		"@flowquanta/profiles-csharp": "workspace:*",
+		"@flowquanta/profiles-rust": "workspace:*",
+		"@flowquanta/profiles-php": "workspace:*",
+		"@flowquanta/profiles-dart": "workspace:*",
+		"@flowquanta/profiles-flutter": "workspace:*",
+		"@flowquanta/profiles-ruby": "workspace:*",
+		"@flowquanta/profiles-kotlin": "workspace:*",
+		"@flowquanta/profiles-swift": "workspace:*"
+	},
+	"devDependencies": {
+		"@flowquanta/sandbox": "workspace:*",
+		"@flowquanta/runtime": "workspace:*",
+		"@flowquanta/lgdf": "workspace:*",
+		"vitest": "^3.0.5",
+		"typescript": "^5.7.2"
+	}
+}

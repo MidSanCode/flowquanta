@@ -1,0 +1,9 @@
+{
+	"targets": ["rust"],
+	"default_target": "rust",
+	"entry_flow": "flow_http_todos",
+	"entry_mode": "http",
+	"ai_model": null,
+	"comment_policy": "user-first",
+	"skills": { "enabled": [], "disabled": [] }
+}

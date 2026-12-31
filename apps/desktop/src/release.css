@@ -1,0 +1,57 @@
+.workspace-tabs {
+	overflow-x: auto;
+	scrollbar-width: thin;
+}
+.workspace-tabs button {
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+.release {
+	display: grid;
+	grid-template-columns: minmax(180px, 22%) minmax(240px, 1fr) minmax(260px, 34%);
+	flex: 1;
+	min-height: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font-size: 12px;
+	line-height: 1.55;
+}
+.release .page-tools + .page-tools {
+	border-left: 1px solid var(--line);
+}
+.release .page-tools :is(textarea, select, input:not([type='checkbox'])) {
+	width: 100%;
+	min-width: 0;
+}
+.release .page-tools button.accept {
+	background: var(--teal);
+	color: white;
+	border-color: var(--teal);
+}
+.release .page-tools p {
+	color: var(--muted);
+}
+.release .page-tools .pass {
+	color: var(--teal);
+}
+.release .page-tools .fail {
+	color: var(--red);
+}
+.case-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 4px;
+}
+.case-row button:first-child {
+	text-align: left;
+	overflow-wrap: anywhere;
+}
+.case-row small {
+	display: block;
+	color: var(--muted);
+}
+.release button:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}

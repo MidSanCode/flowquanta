@@ -1,0 +1,19 @@
+{
+	"name": "@flowquanta/ai",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"build": "tsc -b",
+		"lint": "eslint src",
+		"typecheck": "tsc -b --pretty false"
+	},
+	"dependencies": {
+		"@flowquanta/ir": "workspace:*",
+		"@flowquanta/skills": "workspace:*",
+		"zod": "^3.24.1"
+	}
+}

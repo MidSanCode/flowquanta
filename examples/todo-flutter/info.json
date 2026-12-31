@@ -1,0 +1,10 @@
+{
+	"format": "lgdf",
+	"min_sdk": 1,
+	"name": "todo-flutter",
+	"display_name": "待办 Flutter 客户端",
+	"description": "UiDoc 驱动的标准 Flutter 项目生成示例。",
+	"created_time": 1797810614,
+	"last_update_time": 1797810614,
+	"version": 1
+}

@@ -1,0 +1,19 @@
+{
+	"name": "@flowquanta/sandbox",
+	"private": true,
+	"version": "0.1.0",
+	"type": "module",
+	"exports": "./src/index.ts",
+	"scripts": {
+		"build": "tsc -b",
+		"lint": "eslint src",
+		"typecheck": "tsc -b --pretty false"
+	},
+	"dependencies": {
+		"typescript": "^5.7.2",
+		"@types/node": "^22.10.2"
+	},
+	"devDependencies": {
+		"vitest": "^3.0.5"
+	}
+}

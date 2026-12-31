@@ -1,0 +1,9 @@
+{
+	"ir_version": 1,
+	"id": "flow_list_todos",
+	"name": "listTodos",
+	"description": "返回示例待办事项。",
+	"inputs": [],
+	"outputs": [{"name": "todos", "type": {"kind": "list", "item": "string"}}],
+	"body": [{"id": "n_return_todos", "kind": "return", "value": {"kind": "list", "items": [{"kind": "lit", "type": "string", "value": "plan M1"}]}}]
+}

@@ -1,0 +1,2 @@
+# LGDF metadata stores the size and SHA-256 of the exact bytes on disk.
+examples/*/assets/** -text

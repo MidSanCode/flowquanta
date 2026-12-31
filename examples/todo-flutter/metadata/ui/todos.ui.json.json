@@ -1,0 +1,11 @@
+{
+	"path": "assets/ui/todos.ui.json",
+	"type": "text",
+	"mime": "application/json",
+	"size": 2283,
+	"sha256": "7efe3ead915707645f22389d05b42cb6f59c78ce024e3799a020243dc0929010",
+	"hash_algorithm": "sha256",
+	"created_time": 1798000000,
+	"last_update_time": 1798000000,
+	"encoding": "utf-8"
+}

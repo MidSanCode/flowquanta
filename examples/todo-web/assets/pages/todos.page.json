@@ -1,0 +1,94 @@
+{
+	"ir_version": 1,
+	"id": "todos",
+	"route": "/",
+	"title": "待办列表",
+	"layout": "compact",
+	"components": [
+		{
+			"id": "title",
+			"kind": "heading",
+			"props": {
+				"text": "待办列表"
+			},
+			"style": {},
+			"children": []
+		},
+		{
+			"id": "addRow",
+			"kind": "row",
+			"props": {},
+			"style": {
+				"gap": "sm"
+			},
+			"children": [
+				{
+					"id": "draft",
+					"kind": "input",
+					"props": {
+						"placeholder": "下一件要做的事",
+						"binding": "task"
+					},
+					"style": {},
+					"children": []
+				},
+				{
+					"id": "add",
+					"kind": "button",
+					"comment": "通过流程接收新任务",
+					"props": {
+						"text": "添加待办"
+					},
+					"style": {},
+					"events": {
+						"click": "submitTask"
+					},
+					"children": []
+				}
+			]
+		},
+		{
+			"id": "items",
+			"kind": "list",
+			"props": {
+				"binding": "tasks"
+			},
+			"style": {},
+			"children": []
+		}
+	],
+	"data_bindings": [
+		{
+			"id": "task",
+			"source": "input",
+			"initial": "",
+			"flow_id": "add_todo",
+			"field": "task"
+		},
+		{
+			"id": "tasks",
+			"source": "state",
+			"initial": [
+				"核对本周计划",
+				"整理会议记录"
+			]
+		}
+	],
+	"actions": [
+		{
+			"id": "submitTask",
+			"kind": "callFlow",
+			"flow_id": "add_todo",
+			"inputs": [
+				{
+					"field": "task",
+					"binding": "task"
+				}
+			],
+			"append": {
+				"field": "item",
+				"binding": "tasks"
+			}
+		}
+	]
+}

@@ -1,0 +1,27 @@
+{
+	"name": "@flowquanta/server",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"build": "tsc -b && esbuild src/main.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/server.mjs",
+		"start": "node dist/server.mjs",
+		"dev": "pnpm run build && pnpm run start",
+		"typecheck": "tsc -b --pretty false"
+	},
+	"dependencies": {
+		"@flowquanta/cloud-api": "workspace:*",
+		"@flowquanta/lgdf": "workspace:*",
+		"@flowquanta/node-runtime": "workspace:*",
+		"@flowquanta/platform-server": "workspace:*"
+	},
+	"devDependencies": {
+		"@types/node": "^22.10.2",
+		"esbuild": "^0.25.12",
+		"typescript": "^5.7.2",
+		"vitest": "^3.0.5"
+	}
+}

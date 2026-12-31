@@ -1,0 +1,11 @@
+{
+	"path": "assets/pages/todos.page.json",
+	"type": "text",
+	"mime": "application/json",
+	"size": 1419,
+	"sha256": "41d66ef99f85cd3ae866bd92051c040ad00bfb062285f6d84b7f64c620d87ac7",
+	"hash_algorithm": "sha256",
+	"created_time": 1797810615,
+	"last_update_time": 1797810615,
+	"encoding": "utf-8"
+}

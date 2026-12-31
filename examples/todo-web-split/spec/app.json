@@ -1,0 +1,30 @@
+{
+	"name": "Todo Web Split",
+	"version": "1.0.0",
+	"backend": "typescript",
+	"frontend": "react",
+	"apiBasePath": "/api",
+	"flows": [
+		{
+			"flowId": "add_todo",
+			"route": "/api/add_todo",
+			"method": "POST",
+			"operationId": "addTodo"
+		}
+	],
+	"env": [
+		{ "name": "HOST", "required": false, "description": "Backend listen address" },
+		{ "name": "PORT", "required": false, "description": "Backend listen port" },
+		{
+			"name": "VITE_API_BASE_URL",
+			"required": false,
+			"description": "Frontend API origin; empty uses same-origin proxy"
+		}
+	],
+	"corsAllowlist": [],
+	"databaseAdapter": "memory",
+	"buildCommand": "npm run build (frontend and backend separately)",
+	"runCommand": "start frontend and backend independently",
+	"healthCheckPath": "/healthz",
+	"auth": "none"
+}

@@ -1,0 +1,89 @@
+{
+	"ir_version": 1,
+	"id": "todos_flutter",
+	"route": "/",
+	"title": "FlowQuanta 待办",
+	"layout": "compact",
+	"components": [
+		{
+			"id": "top_bar",
+			"kind": "appBar",
+			"props": { "text": "FlowQuanta 待办" },
+			"accessibility": { "label": "待办应用工具栏", "role": "navigation" },
+			"children": []
+		},
+		{
+			"id": "title",
+			"kind": "heading",
+			"props": { "text": "今日待办" },
+			"style": { "tokens": { "color": "ink", "typography": "title" } },
+			"accessibility": { "role": "heading" },
+			"children": []
+		},
+		{
+			"id": "task_input",
+			"kind": "textField",
+			"props": { "placeholder": "下一件要做的事", "binding": "task" },
+			"accessibility": { "label": "新待办事项", "hint": "输入任务内容" },
+			"children": []
+		},
+		{
+			"id": "add_task",
+			"kind": "button",
+			"props": { "text": "添加待办" },
+			"accessibility": { "label": "添加待办", "role": "button" },
+			"events": { "click": "submitTask" },
+			"children": []
+		},
+		{
+			"id": "tasks",
+			"kind": "listView",
+			"props": { "binding": "tasks" },
+			"accessibility": { "label": "待办列表", "role": "group" },
+			"children": []
+		}
+	],
+	"data_bindings": [
+		{
+			"id": "task",
+			"source": "input",
+			"initial": "",
+			"flow_id": "add_todo",
+			"field": "task"
+		},
+		{
+			"id": "tasks",
+			"source": "state",
+			"initial": ["核对 Flutter 工程", "检查响应式断点"]
+		}
+	],
+	"actions": [
+		{
+			"id": "submitTask",
+			"kind": "callFlow",
+			"flow_id": "add_todo",
+			"inputs": [{ "field": "task", "binding": "task" }],
+			"append": { "field": "item", "binding": "tasks" }
+		}
+	],
+	"platform": "flutter",
+	"design_tokens": {
+		"colors": { "ink": "#17354B", "primary": "#167C80", "surface": "#F4F2EB" },
+		"spacing": { "page": 20, "item": 12 },
+		"radii": { "card": 12 },
+		"typography": { "title": { "font_size": 24, "font_weight": 700 } }
+	},
+	"responsive": [
+		{ "id": "phone", "name": "手机", "max_width": 600 },
+		{ "id": "wide", "name": "宽屏", "min_width": 601 }
+	],
+	"navigation": { "initial_route": "/", "items": [] },
+	"theme": {
+		"mode": "light",
+		"background_color": "surface",
+		"foreground_color": "ink",
+		"primary_color": "primary"
+	},
+	"accessibility": { "language": "zh-CN", "label": "FlowQuanta 待办" },
+	"resources": []
+}

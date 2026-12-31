@@ -1,0 +1,9 @@
+{
+	"targets": ["python", "typescript", "go"],
+	"default_target": "typescript",
+	"entry_flow": "flow_list_todos",
+	"entry_mode": "script",
+	"ai_model": null,
+	"comment_policy": "user-first",
+	"skills": {"enabled": [], "disabled": []}
+}

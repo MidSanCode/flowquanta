@@ -1,0 +1,10 @@
+{
+	"format": "lgdf",
+	"min_sdk": 1,
+	"name": "todo-api",
+	"display_name": "待办 API 示例",
+	"description": "M1 LGDF 格式逻辑流程示例。",
+	"created_time": 1797660000,
+	"last_update_time": 1797660000,
+	"version": 1
+}

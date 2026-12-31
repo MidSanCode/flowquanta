@@ -1,0 +1,10 @@
+{
+	"format": "lgdf",
+	"min_sdk": 1,
+	"name": "todo-web-split",
+	"display_name": "待办列表 · 前后端分离",
+	"description": "M14 OpenAPI + React frontend + independent API backend example",
+	"created_time": 1797810614,
+	"last_update_time": 1797810614,
+	"version": 1
+}

@@ -1,0 +1,11 @@
+{
+	"path": "assets/flow/http_todos.flow.json",
+	"type": "text",
+	"mime": "application/json",
+	"size": 410,
+	"sha256": "3dbe1ea8b37a526a8ff94327cd138103cd0cc7637d34ff9fbf300af20b426920",
+	"hash_algorithm": "sha256",
+	"created_time": 1797660000,
+	"last_update_time": 1797660000,
+	"encoding": "utf-8"
+}

@@ -1,0 +1,11 @@
+{
+	"targets": ["typescript", "python"],
+	"default_target": "typescript",
+	"entry_mode": "script",
+	"entry_flow": "add_todo",
+	"comment_policy": "user-first",
+	"skills": {
+		"enabled": [],
+		"disabled": []
+	}
+}

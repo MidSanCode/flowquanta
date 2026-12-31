@@ -1,0 +1,29 @@
+{
+	"name": "@flowquanta/editor-ui",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "tsc -b",
+		"typecheck": "tsc -b --pretty false",
+		"lint": "eslint src"
+	},
+	"exports": {
+		".": "./src/index.tsx",
+		"./layout": "./src/layout.ts",
+		"./styles.css": "./src/styles.css"
+	},
+	"dependencies": {
+		"@flowquanta/ir": "workspace:*",
+		"dagre": "^0.8.5"
+	},
+	"peerDependencies": {
+		"@xyflow/react": "^12.3.5",
+		"react": "^19.0.0"
+	},
+	"devDependencies": {
+		"@types/dagre": "^0.7.52",
+		"@types/react": "^19.0.3",
+		"vitest": "^3.0.5"
+	}
+}

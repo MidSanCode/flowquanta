@@ -1,0 +1,11 @@
+{
+	"path": "assets/flow/add_todo.flow.json",
+	"type": "text",
+	"mime": "application/json",
+	"size": 309,
+	"sha256": "42611576049595b24f1aadb9b186bdb391b811dca7bb9ac1be35c84a3d09f306",
+	"hash_algorithm": "sha256",
+	"created_time": 1797810614,
+	"last_update_time": 1797810615,
+	"encoding": "utf-8"
+}

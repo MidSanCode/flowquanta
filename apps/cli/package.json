@@ -1,0 +1,33 @@
+{
+	"name": "@flowquanta/cli",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"bin": {
+		"flowquanta": "./dist/index.js"
+	},
+	"scripts": {
+		"build": "tsc -b && esbuild src/index.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/index.js",
+		"lint": "eslint src",
+		"typecheck": "tsc -b --pretty false"
+	},
+	"dependencies": {
+		"@flowquanta/runtime": "workspace:*",
+		"@flowquanta/sandbox": "workspace:*",
+		"@flowquanta/lgdf": "workspace:*",
+		"@flowquanta/compiler": "workspace:*",
+		"@flowquanta/profiles-react": "workspace:*",
+		"@flowquanta/profiles-flutter": "workspace:*",
+		"@flowquanta/profiles-ruby": "workspace:*",
+		"@flowquanta/profiles-kotlin": "workspace:*",
+		"@flowquanta/profiles-swift": "workspace:*",
+		"@flowquanta/ir": "workspace:*",
+		"@flowquanta/ai": "workspace:*",
+		"typescript": "^5.7.2",
+		"@types/node": "^22.10.2"
+	},
+	"devDependencies": {
+		"esbuild": "0.25.12",
+		"vitest": "^3.0.5"
+	}
+}

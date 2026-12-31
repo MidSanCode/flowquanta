@@ -1,0 +1,10 @@
+{
+	"format": "lgdf",
+	"min_sdk": 1,
+	"name": "todo-web",
+	"display_name": "待办列表",
+	"description": "",
+	"created_time": 1797810614,
+	"last_update_time": 1797810614,
+	"version": 1
+}

@@ -1,0 +1,772 @@
+openapi: 3.1.0
+info:
+  title: FlowQuanta Platform API
+  version: 0.1.0-m15
+  description: >-
+    M15 development surface. Storage is process-local and the SSE endpoint is
+    finite replay only; see SERVER.md before deployment.
+servers:
+  - url: http://127.0.0.1:3000/v1
+security:
+  - bearerAuth: []
+paths:
+  /auth/register:
+    post:
+      security: []
+      requestBody:
+        {
+          required: true,
+          content: { application/json: { schema: { $ref: '#/components/schemas/Register' } } },
+        }
+      responses:
+        {
+          '201':
+            {
+              description: Created,
+              content: { application/json: { schema: { $ref: '#/components/schemas/User' } } },
+            },
+          '400': { $ref: '#/components/responses/Error' },
+        }
+  /auth/login:
+    post:
+      security: []
+      requestBody:
+        {
+          required: true,
+          content: { application/json: { schema: { $ref: '#/components/schemas/Login' } } },
+        }
+      responses:
+        {
+          '200':
+            {
+              description: Session,
+              content: { application/json: { schema: { $ref: '#/components/schemas/Session' } } },
+            },
+          '401': { $ref: '#/components/responses/Error' },
+        }
+  /auth/refresh:
+    post:
+      security: []
+      requestBody:
+        {
+          required: true,
+          content:
+            {
+              application/json:
+                {
+                  schema:
+                    {
+                      type: object,
+                      required: [refreshToken],
+                      properties: { refreshToken: { type: string } },
+                    },
+                },
+            },
+        }
+      responses:
+        {
+          '200':
+            {
+              description: Rotated session,
+              content: { application/json: { schema: { $ref: '#/components/schemas/Session' } } },
+            },
+          '401': { $ref: '#/components/responses/Error' },
+        }
+  /me:
+    get:
+      responses:
+        {
+          '200':
+            {
+              description: Current user,
+              content: { application/json: { schema: { $ref: '#/components/schemas/User' } } },
+            },
+          '401': { $ref: '#/components/responses/Error' },
+        }
+  /projects:
+    get:
+      responses:
+        {
+          '200':
+            {
+              description: Visible projects,
+              content:
+                {
+                  application/json:
+                    { schema: { type: array, items: { $ref: '#/components/schemas/Project' } } },
+                },
+            },
+        }
+    post:
+      requestBody:
+        {
+          required: true,
+          content:
+            {
+              application/json:
+                {
+                  schema:
+                    { type: object, required: [name], properties: { name: { type: string } } },
+                },
+            },
+        }
+      responses:
+        {
+          '201':
+            {
+              description: Created project,
+              content: { application/json: { schema: { $ref: '#/components/schemas/Project' } } },
+            },
+        }
+  /projects/{projectId}:
+    parameters: [{ $ref: '#/components/parameters/projectId' }]
+    get:
+      {
+        responses:
+          {
+            '200':
+              {
+                description: Project,
+                content: { application/json: { schema: { $ref: '#/components/schemas/Project' } } },
+              },
+          },
+      }
+    delete: { responses: { '204': { description: Deleted } } }
+  /projects/{projectId}/files/{path}:
+    parameters:
+      [
+        { $ref: '#/components/parameters/projectId' },
+        { name: path, in: path, required: true, schema: { type: string } },
+      ]
+    put:
+      parameters:
+        [
+          {
+            name: If-Match,
+            in: header,
+            required: true,
+            schema: { type: string, pattern: '^"[0-9]+"$' },
+          },
+        ]
+      requestBody:
+        {
+          required: true,
+          content: { application/json: { schema: { $ref: '#/components/schemas/Change' } } },
+        }
+      responses:
+        {
+          '200':
+            {
+              description: File revision,
+              content:
+                { application/json: { schema: { $ref: '#/components/schemas/ProjectFile' } } },
+            },
+          '412': { $ref: '#/components/responses/Error' },
+        }
+  /projects/{projectId}/sync:
+    parameters: [{ $ref: '#/components/parameters/projectId' }]
+    post:
+      requestBody:
+        {
+          required: true,
+          content: { application/json: { schema: { $ref: '#/components/schemas/SyncRequest' } } },
+        }
+      responses:
+        {
+          '200':
+            {
+              description: Sync result,
+              content:
+                { application/json: { schema: { $ref: '#/components/schemas/SyncResult' } } },
+            },
+        }
+  /projects/{projectId}/runtime/run:
+    parameters: [{ $ref: '#/components/parameters/projectId' }]
+    post:
+      description: Runs validated pure Flow IR only. Host effects and generated source execution are prohibited.
+      requestBody:
+        {
+          required: true,
+          content:
+            { application/json: { schema: { $ref: '#/components/schemas/RunFlowRequest' } } },
+        }
+      responses:
+        '200':
+          {
+            description: Successful Flow result,
+            content:
+              { application/json: { schema: { $ref: '#/components/schemas/RunFlowResult' } } },
+          }
+        '404': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/Error' }
+        '422':
+          {
+            description: Invalid or effectful Flow rejected,
+            content:
+              { application/json: { schema: { $ref: '#/components/schemas/RunFlowResult' } } },
+          }
+        '429':
+          {
+            description: Per-process active run limit reached; retry after one second,
+            headers: { Retry-After: { schema: { type: string } } },
+            content:
+              { application/json: { schema: { $ref: '#/components/schemas/RunFlowResult' } } },
+          }
+  /projects/{projectId}/members:
+    parameters: [{ $ref: '#/components/parameters/projectId' }]
+    get:
+      {
+        responses:
+          {
+            '200':
+              {
+                description: Members,
+                content:
+                  {
+                    application/json:
+                      { schema: { type: array, items: { $ref: '#/components/schemas/Member' } } },
+                  },
+              },
+          },
+      }
+    post:
+      requestBody:
+        {
+          required: true,
+          content:
+            {
+              application/json:
+                {
+                  schema:
+                    {
+                      type: object,
+                      required: [userId, role],
+                      properties:
+                        {
+                          userId: { type: string },
+                          role: { type: string, enum: [editor, viewer] },
+                        },
+                    },
+                },
+            },
+        }
+      responses:
+        {
+          '201':
+            {
+              description: Member,
+              content: { application/json: { schema: { $ref: '#/components/schemas/Member' } } },
+            },
+        }
+  /projects/{projectId}/invites:
+    parameters: [{ $ref: '#/components/parameters/projectId' }]
+    post:
+      requestBody:
+        {
+          required: true,
+          content:
+            {
+              application/json:
+                {
+                  schema:
+                    {
+                      type: object,
+                      required: [role],
+                      properties: { role: { type: string, enum: [editor, viewer] } },
+                    },
+                },
+            },
+        }
+      responses:
+        {
+          '201':
+            {
+              description: One-time invite,
+              content: { application/json: { schema: { $ref: '#/components/schemas/Invite' } } },
+            },
+        }
+  /invites/{token}/accept:
+    parameters: [{ name: token, in: path, required: true, schema: { type: string } }]
+    post:
+      {
+        responses:
+          {
+            '200':
+              {
+                description: Accepted member,
+                content: { application/json: { schema: { $ref: '#/components/schemas/Member' } } },
+              },
+          },
+      }
+  /projects/{projectId}/events:
+    parameters: [{ $ref: '#/components/parameters/projectId' }]
+    get:
+      parameters:
+        [
+          { name: afterRevision, in: query, schema: { type: integer, minimum: 0 } },
+          { name: Last-Event-ID, in: header, schema: { type: string } },
+        ]
+      responses:
+        {
+          '200':
+            {
+              description: Finite SSE replay,
+              content: { text/event-stream: { schema: { type: string } } },
+            },
+        }
+  /projects/{projectId}/files:
+    parameters: [{ $ref: '#/components/parameters/projectId' }]
+    get:
+      {
+        responses:
+          {
+            '200':
+              {
+                description: File revisions,
+                content:
+                  {
+                    application/json:
+                      {
+                        schema:
+                          { type: array, items: { $ref: '#/components/schemas/ProjectFile' } },
+                      },
+                  },
+              },
+          },
+      }
+  /projects/{projectId}/members/{userId}:
+    parameters:
+      [
+        { $ref: '#/components/parameters/projectId' },
+        { name: userId, in: path, required: true, schema: { type: string } },
+      ]
+    delete: { responses: { '204': { description: Removed } } }
+  /projects/{projectId}/snapshots:
+    parameters: [{ $ref: '#/components/parameters/projectId' }]
+    get: { responses: { '200': { description: Snapshot list } } }
+    post:
+      requestBody:
+        {
+          required: true,
+          content:
+            {
+              application/json:
+                {
+                  schema:
+                    { type: object, required: [name], properties: { name: { type: string } } },
+                },
+            },
+        }
+      responses: { '201': { description: Snapshot } }
+  /projects/{projectId}/snapshots/{snapshotId}/restore:
+    parameters:
+      [
+        { $ref: '#/components/parameters/projectId' },
+        { name: snapshotId, in: path, required: true, schema: { type: string } },
+      ]
+    post: { responses: { '200': { description: Restored as new revisions } } }
+  /projects/{projectId}/tasks:
+    parameters: [{ $ref: '#/components/parameters/projectId' }]
+    get: { responses: { '200': { description: Task list } } }
+    post:
+      requestBody:
+        {
+          required: true,
+          content:
+            {
+              application/json:
+                {
+                  schema:
+                    { type: object, required: [name], properties: { name: { type: string } } },
+                },
+            },
+        }
+      responses: { '201': { description: Queued task } }
+  /projects/{projectId}/tasks/{taskId}/transition:
+    parameters:
+      [
+        { $ref: '#/components/parameters/projectId' },
+        { name: taskId, in: path, required: true, schema: { type: string } },
+      ]
+    post:
+      requestBody:
+        {
+          required: true,
+          content:
+            {
+              application/json:
+                {
+                  schema:
+                    {
+                      type: object,
+                      required: [status],
+                      properties:
+                        {
+                          status: { type: string, enum: [running, succeeded, failed, cancelled] },
+                          error: { type: string },
+                        },
+                    },
+                },
+            },
+        }
+      responses:
+        { '200': { description: Updated task }, '403': { $ref: '#/components/responses/Error' } }
+  /projects/{projectId}/agent-sessions:
+    parameters: [{ $ref: '#/components/parameters/projectId' }]
+    post:
+      description: Starts a host-injected agent session. Without a configured host adapter this endpoint fails closed with 501.
+      requestBody:
+        {
+          required: true,
+          content:
+            { application/json: { schema: { $ref: '#/components/schemas/AgentSessionCreate' } } },
+        }
+      responses:
+        {
+          '201':
+            {
+              description: Session view,
+              content:
+                { application/json: { schema: { $ref: '#/components/schemas/AgentSessionView' } } },
+            },
+          '501': { description: AI agent is not configured },
+        }
+  /projects/{projectId}/agent-sessions/{sessionId}:
+    parameters:
+      [{ $ref: '#/components/parameters/projectId' }, { $ref: '#/components/parameters/sessionId' }]
+    get:
+      {
+        responses:
+          {
+            '200':
+              {
+                description: Current session view,
+                content:
+                  {
+                    application/json: { schema: { $ref: '#/components/schemas/AgentSessionView' } },
+                  },
+              },
+          },
+      }
+  /projects/{projectId}/agent-sessions/{sessionId}/stop:
+    parameters:
+      [{ $ref: '#/components/parameters/projectId' }, { $ref: '#/components/parameters/sessionId' }]
+    post:
+      {
+        responses:
+          {
+            '200': { description: Current session view },
+            '501': { description: Agent stop operation is not configured },
+          },
+      }
+  /projects/{projectId}/agent-sessions/{sessionId}/interject:
+    parameters:
+      [{ $ref: '#/components/parameters/projectId' }, { $ref: '#/components/parameters/sessionId' }]
+    post:
+      requestBody:
+        {
+          required: true,
+          content:
+            { application/json: { schema: { $ref: '#/components/schemas/AgentInterject' } } },
+        }
+      responses:
+        {
+          '200': { description: Current session view },
+          '501': { description: Agent interject operation is not configured },
+        }
+  /projects/{projectId}/reverse-flow/preview:
+    parameters: [{ $ref: '#/components/parameters/projectId' }]
+    post:
+      description: Read-only parser preview. Returns candidate output and diagnostics; never writes project files.
+      requestBody:
+        {
+          required: true,
+          content:
+            {
+              application/json:
+                { schema: { $ref: '#/components/schemas/ReverseFlowPreviewRequest' } },
+            },
+        }
+      responses:
+        {
+          '200':
+            {
+              description: Candidate and diagnostics,
+              content:
+                {
+                  application/json:
+                    { schema: { $ref: '#/components/schemas/ReverseFlowPreviewResult' } },
+                },
+            },
+          '501': { description: Reverse-flow parser is not configured },
+        }
+  /ai/chat:
+    post:
+      requestBody:
+        {
+          required: true,
+          content: { application/json: { schema: { $ref: '#/components/schemas/AiRequest' } } },
+        }
+      responses:
+        {
+          '200': { description: Provider response },
+          '501': { description: Gateway not configured },
+        }
+components:
+  securitySchemes: { bearerAuth: { type: http, scheme: bearer } }
+  parameters:
+    projectId: { name: projectId, in: path, required: true, schema: { type: string } }
+    sessionId: { name: sessionId, in: path, required: true, schema: { type: string } }
+  responses:
+    {
+      Error:
+        {
+          description: Error envelope,
+          content:
+            {
+              application/json:
+                {
+                  schema:
+                    {
+                      type: object,
+                      required: [error],
+                      properties:
+                        {
+                          error:
+                            {
+                              type: object,
+                              required: [code],
+                              properties: { code: { type: string }, message: { type: string } },
+                            },
+                          requestId: { type: string },
+                        },
+                    },
+                },
+            },
+        },
+    }
+  schemas:
+    User:
+      {
+        type: object,
+        required: [id, name],
+        properties: { id: { type: string }, name: { type: string } },
+      }
+    Session:
+      {
+        type: object,
+        required: [accessToken, refreshToken, user],
+        properties:
+          {
+            accessToken: { type: string },
+            refreshToken: { type: string },
+            user: { $ref: '#/components/schemas/User' },
+          },
+      }
+    Register:
+      {
+        type: object,
+        required: [email, name, password],
+        properties:
+          {
+            email: { type: string, format: email },
+            name: { type: string },
+            password: { type: string, minLength: 12 },
+          },
+      }
+    Login:
+      {
+        type: object,
+        required: [email, password],
+        properties: { email: { type: string, format: email }, password: { type: string } },
+      }
+    Project:
+      {
+        type: object,
+        required: [id, name, revision],
+        properties:
+          { id: { type: string }, name: { type: string }, revision: { type: integer, minimum: 0 } },
+      }
+    Member:
+      {
+        type: object,
+        required: [userId, role],
+        properties:
+          { userId: { type: string }, role: { type: string, enum: [owner, editor, viewer] } },
+      }
+    Invite:
+      {
+        type: object,
+        required: [token, role],
+        properties: { token: { type: string }, role: { type: string, enum: [editor, viewer] } },
+      }
+    Change:
+      {
+        type: object,
+        required: [content, baseRevision],
+        properties:
+          {
+            path: { type: string },
+            content: { type: string },
+            baseRevision: { type: integer, minimum: 0 },
+            deleted: { type: boolean },
+          },
+      }
+    ProjectFile:
+      {
+        type: object,
+        required: [path, content, hash, revision],
+        properties:
+          {
+            path: { type: string },
+            content: { type: string },
+            hash: { type: string },
+            revision: { type: integer },
+            deleted: { type: boolean },
+          },
+      }
+    SyncRequest:
+      {
+        type: object,
+        required: [since, changes],
+        properties:
+          {
+            since: { type: integer, minimum: 0 },
+            changes: { type: array, items: { $ref: '#/components/schemas/Change' } },
+          },
+      }
+    SyncResult:
+      {
+        type: object,
+        required: [revision, files, conflicts],
+        properties:
+          {
+            revision: { type: integer },
+            files: { type: array, items: { $ref: '#/components/schemas/ProjectFile' } },
+            conflicts: { type: array, items: { type: string } },
+          },
+      }
+    AiRequest:
+      {
+        type: object,
+        required: [messages],
+        properties:
+          {
+            model: { type: string },
+            maxTokens: { type: integer, minimum: 1 },
+            messages:
+              {
+                type: array,
+                minItems: 1,
+                maxItems: 100,
+                items:
+                  {
+                    type: object,
+                    required: [role, content],
+                    properties:
+                      {
+                        role: { type: string, enum: [system, user, assistant] },
+                        content: { type: string, maxLength: 65536 },
+                      },
+                  },
+              },
+          },
+      }
+    RunFlowRequest:
+      {
+        type: object,
+        required: [flowId],
+        properties:
+          {
+            flowId: { type: string },
+            input: { type: object },
+            limits:
+              {
+                type: object,
+                properties:
+                  {
+                    maxSteps: { type: integer, minimum: 1, maximum: 100000 },
+                    timeoutMs: { type: integer, minimum: 1, maximum: 30000 },
+                    maxRecursionDepth: { type: integer, minimum: 1, maximum: 64 },
+                    maxInputBytes: { type: integer, minimum: 1, maximum: 2000000 },
+                    maxFlows: { type: integer, minimum: 1, maximum: 100 },
+                    maxNodes: { type: integer, minimum: 1, maximum: 20000 },
+                  },
+              },
+          },
+      }
+    RunFlowResult:
+      {
+        type: object,
+        required: [outputs, trace, diagnostics],
+        properties:
+          {
+            outputs: { type: object },
+            trace: { type: array, items: { type: object } },
+            diagnostics:
+              {
+                type: array,
+                items:
+                  {
+                    type: object,
+                    required: [code, severity, message],
+                    properties:
+                      {
+                        code: { type: string },
+                        severity: { type: string },
+                        message: { type: string },
+                        nodeId: { type: string },
+                      },
+                  },
+              },
+          },
+      }
+    AgentSessionCreate:
+      {
+        type: object,
+        additionalProperties: false,
+        required: [mode],
+        properties:
+          {
+            mode: { type: string, enum: [quick, questionnaire] },
+            prompt: { type: string, maxLength: 65536 },
+          },
+      }
+    AgentInterject:
+      {
+        type: object,
+        additionalProperties: false,
+        required: [text],
+        properties: { text: { type: string, minLength: 1, maxLength: 65536 } },
+      }
+    AgentSessionView:
+      {
+        type: object,
+        required: [id, projectId, mode, snapshot, metrics, events],
+        properties:
+          {
+            id: { type: string },
+            projectId: { type: string },
+            mode: { type: string, enum: [quick, questionnaire] },
+            snapshot: {},
+            metrics: {},
+            events: { type: array, items: {} },
+          },
+      }
+    ReverseFlowPreviewRequest:
+      {
+        type: object,
+        additionalProperties: false,
+        required: [language, code],
+        properties:
+          {
+            language: { type: string, pattern: '^[a-z][a-z0-9-]{0,31}$' },
+            code: { type: string, maxLength: 262144 },
+          },
+      }
+    ReverseFlowPreviewResult:
+      {
+        type: object,
+        required: [diagnostics],
+        properties: { candidate: {}, diagnostics: { type: array, items: {} } },
+      }

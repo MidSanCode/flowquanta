@@ -1,0 +1,21 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": { "rootDir": "src", "outDir": "dist", "composite": true },
+	"include": ["src"],
+	"references": [
+		{ "path": "../ir" },
+		{ "path": "../shared" },
+		{ "path": "../profiles/typescript" },
+		{ "path": "../profiles/python" },
+		{ "path": "../profiles/go" },
+		{ "path": "../profiles/java" },
+		{ "path": "../profiles/csharp" },
+		{ "path": "../profiles/rust" },
+		{ "path": "../profiles/php" },
+		{ "path": "../profiles/dart" },
+		{ "path": "../profiles/flutter" },
+		{ "path": "../profiles/ruby" },
+		{ "path": "../profiles/kotlin" },
+		{ "path": "../profiles/swift" }
+	]
+}
